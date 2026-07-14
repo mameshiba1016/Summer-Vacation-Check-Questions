@@ -1,56 +1,63 @@
 #include <iostream>
-#include <ctime>
 #include <cstdlib>
+#include <ctime>
 #include "20260714_Header_GoharaMahiro.h"
+
+using namespace std;
 
 void Game()
 {
     srand((unsigned)time(nullptr));
-
+    // 定数
     const int CARD = 10;
     const int BATTLE = 7;
+    const int MAX_NUMBER = 51;
+    const int MIN_SELECT = 1;
+    const int WIN_POINT = 3;
+    const int DRAW_POINT = 1;
+    // 変数
     int player[CARD];
     int cpu[CARD];
     bool playerUse[CARD] = {};
     bool cpuUse[CARD] = {};
     int playerPoint = 0;
     int cpuPoint = 0;
-    // カード作成
+    // プレイヤー・CPUのカード作成
     for (int i = 0; i < CARD; i++)
     {
-        player[i] = rand() % 51;
-        cpu[i] = rand() % 51;
+        player[i] = rand() % MAX_NUMBER;
+        cpu[i] = rand() % MAX_NUMBER;
     }
-    std::cout << "数字ゲーム開始\n";
+    cout << "数字ゲーム開始\n";
+    // 7回勝負
     for (int battle = 0; battle < BATTLE; battle++)
     {
-        std::cout << battle + 1 << "回戦\n";
-        // プレイヤーのカード表示
-        std::cout << "あなたのカード\n";
+        cout << battle + MIN_SELECT << "回戦\n";
+        cout << "あなたのカード\n";
         for (int i = 0; i < CARD; i++)
         {
             if (playerUse[i])
             {
-                std::cout << i + 1 << ":[使用済み] ";
+                cout << i + MIN_SELECT << ":[使用済み] ";
             }
             else
             {
-                std::cout << i + 1 << ":" << player[i] << " ";
+                cout << i + MIN_SELECT << ":" << player[i] << " ";
             }
         }
-        std::cout << std::endl;
+        cout << endl;
         // プレイヤー入力
         int playerSelect;
         while (true)
         {
-            std::cout << "番号を入力(1～10)：";
-            std::cin >> playerSelect;
-            playerSelect--;
-            if (playerSelect >= 0 &&playerSelect < CARD &&!playerUse[playerSelect])
+            cout << "番号を入力(" << MIN_SELECT << "～" << CARD << ")：";
+            cin >> playerSelect;
+            playerSelect -= MIN_SELECT;
+            if (playerSelect >= 0 &&playerSelect < CARD &&playerUse[playerSelect] == false)
             {
                 break;
             }
-            std::cout << "入力エラー\n";
+            cout << "その番号は選べません。\n";
         }
         playerUse[playerSelect] = true;
         // CPU選択
@@ -58,45 +65,47 @@ void Game()
         do
         {
             cpuSelect = rand() % CARD;
-        } 
-        while (cpuUse[cpuSelect]);
+        } while (cpuUse[cpuSelect]);
         cpuUse[cpuSelect] = true;
-        std::cout << "\nあなた：" << player[playerSelect] << std::endl;
-        std::cout << "CPU：" << cpu[cpuSelect] << std::endl;
-        // 勝敗
+        // 数字表示
+        cout << "\nあなた：" << player[playerSelect] << endl;
+        cout << "CPU：" << cpu[cpuSelect] << endl;
+        // 勝敗判定
         if (player[playerSelect] > cpu[cpuSelect])
         {
-            std::cout << "あなたの勝ち(+3点)\n";
-            playerPoint += 3;
+            cout << "あなたの勝ち +" << WIN_POINT << "点\n";
+            playerPoint += WIN_POINT;
         }
         else if (player[playerSelect] < cpu[cpuSelect])
         {
-            std::cout << "CPUの勝ち(+3点)\n";
-            cpuPoint += 3;
+            cout << "CPUの勝ち！ +" << WIN_POINT << "点\n";
+            cpuPoint += WIN_POINT;
         }
         else
         {
-            std::cout << "引き分け(+1点ずつ)\n";
-            playerPoint++;
-            cpuPoint++;
+            cout << "引き分け！ +" << DRAW_POINT << "点ずつ\n";
+            playerPoint += DRAW_POINT;
+            cpuPoint += DRAW_POINT;
         }
-        std::cout << "\n現在の得点\n";
-        std::cout << "あなた：" << playerPoint << std::endl;
-        std::cout << "CPU：" << cpuPoint << std::endl;
+        // 得点表示
+        cout << "\n現在の得点\n";
+        cout << "あなた：" << playerPoint << "点\n";
+        cout << "CPU：" << cpuPoint << "点\n";
     }
-    std::cout << "ゲーム終了\n";
-    std::cout << "あなた：" << playerPoint << "点\n";
-    std::cout << "CPU：" << cpuPoint << "点\n";
+    // 最終結果
+    cout << "ゲーム終了\n";
+    cout << "あなた：" << playerPoint << "点\n";
+    cout << "CPU：" << cpuPoint << "点\n\n";
     if (playerPoint > cpuPoint)
     {
-        std::cout << "あなたの優勝\n";
+        cout << "あなたの勝利です！\n";
     }
     else if (playerPoint < cpuPoint)
     {
-        std::cout << "CPUの優勝\n";
+        cout << "CPUの勝利です！\n";
     }
     else
     {
-        std::cout << "引き分け\n";
+        cout << "引き分けです！\n";
     }
 }
