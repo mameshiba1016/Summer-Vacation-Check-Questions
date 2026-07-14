@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="NumberGame.vcxproj" />
+  <Project Path="NumberGame.vcxproj" Id="efe95245-ecbc-4817-b5e3-42f1c4e9a03d" />
 </Solution>
